@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== CSS Variables ===== */
+:root {
+  --color-bg: #0A0A0F;
+  --color-bg-light: #111118;
+  --color-purple: #C44FFF;
+  --color-cyan: #00F0FF;
+  --color-text: #E8E8ED;
+  --color-text-dim: #8888A0;
+}
+
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ===== Neon Glow Utilities ===== */
+@layer utilities {
+  .glow-purple {
+    text-shadow: 0 0 7px #C44FFF, 0 0 20px rgba(196, 79, 255, 0.5);
+  }
+  .glow-cyan {
+    text-shadow: 0 0 7px #00F0FF, 0 0 20px rgba(0, 240, 255, 0.5);
+  }
+  .glow-border-purple {
+    box-shadow: 0 0 10px rgba(196, 79, 255, 0.3), inset 0 0 10px rgba(196, 79, 255, 0.1);
+  }
+  .glow-border-cyan {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.1);
+  }
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #C44FFF, #a855f7, #C44FFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #00F0FF, #06b6d4, #00F0FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ===== Scan Line Effect ===== */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 79, 255, 0.3),
+    rgba(0, 240, 255, 0.3),
+    transparent
+  );
+  animation: scanLine 8s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ===== Grid Background Pattern ===== */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(196, 79, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 79, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ===== Corner Decorations ===== */
+.corner-decoration {
+  position: relative;
+}
+.corner-decoration::before,
+.corner-decoration::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(196, 79, 255, 0.4);
+  border-style: solid;
+}
+.corner-decoration::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.corner-decoration::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ===== Diagonal Accent Line ===== */
+.diagonal-line {
+  position: absolute;
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 240, 255, 0.4),
+    transparent
+  );
+  transform: rotate(45deg);
+}
+
+/* ===== Video Overlay ===== */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 15, 0.7) 0%,
+    rgba(10, 10, 15, 0.5) 50%,
+    rgba(10, 10, 15, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 79, 255, 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 79, 255, 0.5);
+}
